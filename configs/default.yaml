@@ -1,0 +1,64 @@
+MODEL:
+  CHECKPOINT_PATH: "checkpoint/sam3.pt"
+  DEVICE: "cuda"
+  IMAGE_SIZE: 1008
+  COMPILE: false
+  PIPELINE: "grounding"
+
+DATA:
+  ROOT: "../datasets/Kvasir-SEG"
+  SPLIT_MODE: "file"
+  TRAIN_RATIO: 0.8
+  VAL_RATIO: 0.0
+  TEST_RATIO: 0.2
+  SEED: 2026
+  BATCH_SIZE: 1
+  NUM_WORKERS: 4
+  PIN_MEMORY: true
+
+PROMPT:
+  TYPE: "point"
+  NUM_POINTS: -1
+  SAMPLE_STRATEGY: "first"
+  POINT_SOURCE: "fixation"
+  BOX_SOURCE: "bbox"
+  DURATION_FILTER: true
+  FIXATION_TYPE_FILTER: "all"
+TRAIN:
+  EPOCHS: 1
+  LR: 5.0e-6
+  LR_BACKBONE_RATIO: 1.0e-5
+  WEIGHT_DECAY: 1.0e-4
+  LR_DROP_EPOCHS: [30]
+  LR_DROP_FACTOR: 0.1
+  CLIP_MAX_NORM: 0.1
+  ACCUM_STEPS: 4
+  LOG_INTERVAL: 10
+  SAVE_INTERVAL: 1
+  OUTPUT_DIR: "checkpoints/main"
+  SEED: 2026
+  AMP: true
+  RESUME: ""
+
+LOSS:
+  LOSS_CE: 2.0
+  LOSS_BBOX: 0.0
+  LOSS_GIOU: 0.0
+  LOSS_MASK: 0.0
+  LOSS_DICE: 0.0
+  PRESENCE_LOSS: 0.0
+
+MATCHER:
+  COST_CLASS: 2.0
+  COST_BBOX: 5.0
+  COST_GIOU: 2.0
+  ALPHA: 0.25
+  GAMMA: 2.0
+  FOCAL: true
+
+TEST:
+  CONFIDENCE_THRESHOLD: 0.5
+  OUTPUT_DIR: "outputs/prompt_ensemble"
+  CHECKPOINT: ""
+  VISUALIZE: false
+  VIS_DIR: "outputs/vis"
